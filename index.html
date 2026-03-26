@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bolt.Health — Masterclass Funnel Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #071c2e;
+  --bg-card: rgba(255,255,255,0.055);
+  --cyan: #00c8e6;
+  --green: #3de8a0;
+  --teal: #0096c7;
+  --text: #ffffff;
+  --muted: #94a3b8;
+  --dim: #64748b;
+  --border: rgba(255,255,255,0.1);
+  --border-cyan: rgba(0,200,230,0.28);
+  --border-green: rgba(61,232,160,0.28);
+  --red: #ff4d6d;
+  --r: 12px;
+  --rs: 8px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ── NAV ───────────────────────────────────────────── */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(7,28,46,0.96);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; }
+.nav-brand { font-size: 13px; font-weight: 800; color: var(--cyan); text-transform: uppercase; letter-spacing: .14em; }
+.nav-tag { font-size: 12px; color: var(--dim); font-weight: 500; }
+
+/* ── HERO ──────────────────────────────────────────── */
+.hero { padding: 76px 0 60px; border-bottom: 1px solid var(--border); }
+
+.eyebrow {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em;
+  color: var(--cyan);
+  background: rgba(0,200,230,0.08);
+  border: 1px solid var(--border-cyan);
+  border-radius: 100px;
+  padding: 5px 14px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 50px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  margin-bottom: 20px;
+}
+.hero h1 .accent { color: var(--cyan); }
+
+.hero-sub {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 610px;
+  line-height: 1.65;
+  margin-bottom: 36px;
+}
+.hero-sub strong { color: var(--green); }
+
+.hero-stats {
+  display: flex; gap: 36px; flex-wrap: wrap;
+  padding: 20px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  margin-bottom: 36px;
+}
+.hs-item { display: flex; flex-direction: column; gap: 3px; }
+.hs-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--dim); }
+.hs-val { font-size: 15px; font-weight: 700; color: var(--muted); }
+.hs-val.g { color: var(--green); }
+
+.video-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  aspect-ratio: 16/9;
+  max-width: 620px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+}
+.play-btn {
+  width: 54px; height: 54px;
+  background: var(--cyan);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.video-box p { font-size: 13px; color: var(--dim); }
+
+/* ── SECTIONS ──────────────────────────────────────── */
+.sec { padding: 60px 0; border-bottom: 1px solid var(--border); }
+
+.sec-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em;
+  color: var(--cyan); margin-bottom: 6px;
+}
+.sec-title {
+  font-size: 26px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 6px;
+}
+.sec-sub { font-size: 15px; color: var(--muted); max-width: 590px; margin-bottom: 36px; line-height: 1.6; }
+
+/* ── TL;DR GRID ────────────────────────────────────── */
+.leak-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(254px, 1fr));
+  gap: 14px;
+}
+.lc {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px;
+  position: relative;
+}
+.lc.crit {
+  border-color: rgba(255,77,109,.38);
+  background: rgba(255,77,109,.04);
+}
+.lc-num { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--dim); margin-bottom: 8px; }
+.lc.crit .lc-num { color: var(--red); }
+.lc-title { font-size: 14px; font-weight: 700; line-height: 1.35; margin-bottom: 8px; }
+.lc-impact { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.crit-badge {
+  position: absolute; top: 14px; right: 14px;
+  font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--red); background: rgba(255,77,109,.14); border: 1px solid rgba(255,77,109,.3);
+  border-radius: 100px; padding: 3px 8px;
+}
+
+/* ── TABLES ────────────────────────────────────────── */
+.tbl-wrap { overflow-x: auto; margin-top: 24px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+thead th {
+  text-align: left; padding: 11px 16px;
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--dim); border-bottom: 1px solid var(--border);
+  background: rgba(255,255,255,0.025);
+}
+tbody td { padding: 13px 16px; border-bottom: 1px solid var(--border); color: var(--muted); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: rgba(255,255,255,.018); }
+.tl { font-weight: 600; color: var(--text) !important; }
+.tc { color: var(--cyan) !important; font-weight: 700; }
+.tg { color: var(--green) !important; font-weight: 700; }
+.tr { color: var(--red) !important; font-weight: 600; }
+.td { color: var(--dim) !important; }
+
+.tbl-cap {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .11em;
+  color: var(--dim); margin-bottom: 10px; margin-top: 32px;
+}
+
+/* ── LEAK DETAIL ───────────────────────────────────── */
+.ld { margin-bottom: 52px; padding-bottom: 52px; border-bottom: 1px solid var(--border); }
+.ld:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.ld-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 30px; }
+.ld-num {
+  flex-shrink: 0; width: 40px; height: 40px; border-radius: 10px;
+  background: rgba(0,200,230,.1); border: 1px solid var(--border-cyan);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 800; color: var(--cyan);
+}
+.ld-num.crit { background: rgba(255,77,109,.1); border-color: rgba(255,77,109,.3); color: var(--red); }
+.ld-head h3 { font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 4px; }
+.ld-page { font-size: 11px; font-weight: 600; color: var(--dim); text-transform: uppercase; letter-spacing: .09em; }
+
+/* sub-blocks */
+.sub { margin-bottom: 22px; }
+.sub-lbl {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .13em;
+  margin-bottom: 11px;
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.dot-r { background: var(--red); }
+.dot-g { background: var(--green); }
+.dot-c { background: var(--cyan); }
+.sub p { font-size: 15px; color: var(--muted); line-height: 1.7; }
+.sub p + p { margin-top: 12px; }
+
+/* copy block */
+.cb {
+  background: rgba(255,255,255,.035);
+  border: 1px solid var(--border-cyan);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--rs);
+  padding: 20px 24px;
+  font-size: 14px; line-height: 1.75; color: var(--muted);
+}
+.cb strong { color: var(--text); font-weight: 600; }
+.cb em { color: var(--cyan); font-style: normal; font-weight: 600; }
+.cb-lbl {
+  display: block; font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .15em; color: var(--cyan); margin-bottom: 10px;
+}
+
+/* callouts */
+.callout {
+  background: rgba(61,232,160,.055);
+  border: 1px solid var(--border-green);
+  border-radius: var(--r);
+  padding: 18px 22px; margin-top: 14px;
+}
+.callout-r {
+  background: rgba(255,77,109,.055);
+  border-color: rgba(255,77,109,.28);
+}
+.callout p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+.callout strong { color: var(--green); }
+.callout-r strong { color: var(--red); }
+
+/* ── MATH ──────────────────────────────────────────── */
+.ms { margin-bottom: 36px; }
+.ms-head {
+  display: flex; align-items: center; gap: 14px;
+  padding: 18px 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  margin-bottom: 16px;
+}
+.stage-pill {
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+  padding: 4px 10px; border-radius: 100px;
+}
+.sp-base { background: rgba(100,116,139,.18); color: var(--dim); border: 1px solid rgba(100,116,139,.28); }
+.sp-1 { background: rgba(0,150,199,.14); color: var(--teal); border: 1px solid rgba(0,150,199,.28); }
+.sp-2 { background: rgba(61,232,160,.1); color: var(--green); border: 1px solid var(--border-green); }
+.ms-title { font-size: 15px; font-weight: 700; flex: 1; }
+.ms-roas { font-size: 20px; font-weight: 900; }
+.roas-dim { color: var(--dim); }
+.roas-teal { color: var(--teal); }
+.roas-green { color: var(--green); }
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 10px; margin-bottom: 14px;
+}
+.sc {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 14px 16px;
+}
+.sv { font-size: 24px; font-weight: 900; letter-spacing: -.02em; color: var(--text); margin-bottom: 2px; }
+.sv-c { color: var(--cyan); }
+.sv-g { color: var(--green); }
+.sv-r { color: var(--red); }
+.sl { font-size: 10px; font-weight: 600; color: var(--dim); text-transform: uppercase; letter-spacing: .08em; }
+
+/* ── SNAPSHOT ──────────────────────────────────────── */
+.snap-callout {
+  margin-top: 28px;
+  background: rgba(61,232,160,.055);
+  border: 1px solid var(--border-green);
+  border-radius: var(--r);
+  padding: 36px 32px; text-align: center;
+}
+.snap-num {
+  font-size: 56px; font-weight: 900; color: var(--green);
+  letter-spacing: -.03em; line-height: 1; margin-bottom: 8px;
+}
+.snap-lbl { font-size: 15px; color: var(--muted); }
+
+/* ── CTA ───────────────────────────────────────────── */
+.cta-sec {
+  padding: 72px 0; text-align: center;
+}
+.cta-sec h2 { font-size: 34px; font-weight: 900; letter-spacing: -.025em; margin-bottom: 14px; }
+.cta-sec .csub { font-size: 16px; color: var(--muted); max-width: 480px; margin: 0 auto 36px; line-height: 1.6; }
+.btn {
+  display: inline-block;
+  background: var(--green); color: #071c2e;
+  font-size: 15px; font-weight: 800;
+  padding: 15px 36px; border-radius: 100px;
+  text-decoration: none; letter-spacing: .02em;
+  transition: opacity .15s, transform .15s;
+}
+.btn:hover { opacity: .88; transform: translateY(-1px); }
+.cta-note { margin-top: 14px; font-size: 12px; color: var(--dim); }
+
+/* ── ABOUT ─────────────────────────────────────────── */
+.about-sec { padding: 52px 0; border-top: 1px solid var(--border); }
+.about-grid { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: start; }
+.avatar {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: rgba(0,200,230,.1); border: 1px solid var(--border-cyan);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 800; color: var(--cyan);
+}
+.about-name { font-size: 17px; font-weight: 800; margin-bottom: 5px; }
+.about-bio { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+/* ── FOOTER ────────────────────────────────────────── */
+footer {
+  padding: 28px 0; border-top: 1px solid var(--border);
+  text-align: center; font-size: 12px; color: var(--dim);
+}
+
+/* ── UTILS ─────────────────────────────────────────── */
+.mt14 { margin-top: 14px; }
+.mt22 { margin-top: 22px; }
+
+@media (max-width: 620px) {
+  .hero { padding: 44px 0 36px; }
+  .hero h1 { font-size: 27px; }
+  .hero-stats { gap: 20px; padding: 16px 18px; }
+  .leak-grid { grid-template-columns: 1fr; }
+  .stat-row { grid-template-columns: repeat(2,1fr); }
+  .about-grid { grid-template-columns: 1fr; }
+  .snap-num { font-size: 42px; }
+  .ms-head { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="wrap">
+    <div class="nav-inner">
+      <span class="nav-brand">Bolt.Health</span>
+      <span class="nav-tag">Masterclass Funnel Audit · Confidential</span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Funnel Audit · Masterclass</span>
+    <h1>Bolt, we watched<br>your <span class="accent">masterclass ads.</span></h1>
+    <p class="hero-sub">We pulled apart the registration page and the post-optin experience. There are 6 fixable leaks. Combined, they're costing you an estimated <strong>$180,000/year</strong> on a $5k/month ad budget — before you touch the creative.</p>
+
+    <div class="hero-stats">
+      <div class="hs-item">
+        <span class="hs-label">Pages Audited</span>
+        <span class="hs-val">Registration + Post-Optin</span>
+      </div>
+      <div class="hs-item">
+        <span class="hs-label">Leaks Found</span>
+        <span class="hs-val">6 &nbsp;(1 Critical)</span>
+      </div>
+      <div class="hs-item">
+        <span class="hs-label">Estimated Annual Upside</span>
+        <span class="hs-val g">+$180,000</span>
+      </div>
+      <div class="hs-item">
+        <span class="hs-label">ROAS Potential</span>
+        <span class="hs-val g">1.5x → 4.5x</span>
+      </div>
+    </div>
+
+    <!-- Loom placeholder -->
+    <div class="video-box">
+      <div class="play-btn">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M6 4.5L13.5 9L6 13.5V4.5Z" fill="#071c2e"/>
+        </svg>
+      </div>
+      <p>Loom walkthrough — [insert link]</p>
+    </div>
+  </div>
+</header>
+
+<!-- TL;DR -->
+<section class="sec">
+  <div class="wrap">
+    <p class="sec-label">The Short Version</p>
+    <h2 class="sec-title">6 Leaks. One Critical.</h2>
+    <p class="sec-sub">The full list before we get into detail. Leak #6 alone is the difference between a 1.5x and a 2.7x ROAS — on the same traffic, the same ad spend, and the same registrant list.</p>
+
+    <div class="leak-grid">
+      <div class="lc">
+        <div class="lc-num">Leak 01 · Registration Page</div>
+        <div class="lc-title">The headline doesn't qualify the right buyer</div>
+        <div class="lc-impact">Attracting volume instead of vetted, high-intent prospects</div>
+      </div>
+      <div class="lc">
+        <div class="lc-num">Leak 02 · Registration Page</div>
+        <div class="lc-title">Copy sells the masterclass, not the man's outcome</div>
+        <div class="lc-impact">Process language where desire language should live</div>
+      </div>
+      <div class="lc">
+        <div class="lc-num">Leak 03 · Registration Page</div>
+        <div class="lc-title">No video to build trust before they register</div>
+        <div class="lc-impact">Missing the highest-leverage conversion element on the page</div>
+      </div>
+      <div class="lc">
+        <div class="lc-num">Leak 04 · Registration Page</div>
+        <div class="lc-title">The CTA is a generic command</div>
+        <div class="lc-impact">"Register Now" asks for nothing specific — and converts accordingly</div>
+      </div>
+      <div class="lc">
+        <div class="lc-num">Leak 05 · Registration Page</div>
+        <div class="lc-title">Nothing on the page makes the prospect feel understood</div>
+        <div class="lc-impact">No pain validation, no social proof above the fold</div>
+      </div>
+      <div class="lc crit">
+        <span class="crit-badge">Critical</span>
+        <div class="lc-num">Leak 06 · Post-Optin Page</div>
+        <div class="lc-title">The sales pitch is visible before anyone watches the masterclass</div>
+        <div class="lc-impact">Destroys the commitment mechanism the entire funnel depends on</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PART 1: BENCHMARKS -->
+<section class="sec">
+  <div class="wrap">
+    <p class="sec-label">Part 1 of 4</p>
+    <h2 class="sec-title">The Baseline</h2>
+    <p class="sec-sub">Where the funnel sits today vs. where it should be. Benchmarks are for direct-to-masterclass paid traffic in the health and wellness category.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Your Funnel (Est.)</th>
+            <th>Industry Benchmark</th>
+            <th>Gap</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="tl">Registration Rate</td>
+            <td class="tr">21%</td>
+            <td class="tc">28–35%</td>
+            <td class="td">−7 to −14 pts</td>
+          </tr>
+          <tr>
+            <td class="tl">Show Rate (Live / Replay)</td>
+            <td class="tr">27%</td>
+            <td class="tc">40–55%</td>
+            <td class="td">−13 to −28 pts</td>
+          </tr>
+          <tr>
+            <td class="tl">Close Rate (Watcher → Subscriber)</td>
+            <td class="tr">4.4%</td>
+            <td class="tc">5–8%</td>
+            <td class="td">−0.6 to −3.6 pts</td>
+          </tr>
+          <tr>
+            <td class="tl">ROAS on Paid Traffic</td>
+            <td class="tr">1.5x</td>
+            <td class="tc">3–5x</td>
+            <td class="td">−1.5 to −3.5x</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="tbl-cap">Baseline Model · $5,000 / Month Ad Budget</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Funnel Step</th>
+            <th>Current Rate</th>
+            <th>Volume</th>
+            <th>Monthly $</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="tl">Paid Clicks</td>
+            <td class="td">$2.50 CPC</td>
+            <td>2,000</td>
+            <td class="td">—</td>
+          </tr>
+          <tr>
+            <td class="tl">Registrations</td>
+            <td class="tr">21%</td>
+            <td>420</td>
+            <td class="td">—</td>
+          </tr>
+          <tr>
+            <td class="tl">Masterclass Watchers</td>
+            <td class="tr">27%</td>
+            <td>113</td>
+            <td class="td">—</td>
+          </tr>
+          <tr>
+            <td class="tl">New Subscribers</td>
+            <td class="tr">4.4%</td>
+            <td>5</td>
+            <td class="td">—</td>
+          </tr>
+          <tr>
+            <td class="tl">Revenue (avg. $1,500 subscriber LTV)</td>
+            <td class="td">—</td>
+            <td class="td">—</td>
+            <td class="tc">$7,500</td>
+          </tr>
+          <tr>
+            <td class="tl">Profit After Ad Spend</td>
+            <td class="td">—</td>
+            <td class="td">—</td>
+            <td class="tr">$2,500</td>
+          </tr>
+          <tr>
+            <td class="tl">ROAS</td>
+            <td class="td">—</td>
+            <td class="td">—</td>
+            <td class="tr">1.5x</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PART 2: THE 6 LEAKS -->
+<section class="sec">
+  <div class="wrap">
+    <p class="sec-label">Part 2 of 4</p>
+    <h2 class="sec-title">The 6 Leaks</h2>
+    <p class="sec-sub">Each one diagnosed with a copy-paste fix and the doctrine behind why it matters.</p>
+
+    <!-- ── LEAK 1 ── -->
+    <div class="ld">
+      <div class="ld-head">
+        <div class="ld-num">1</div>
+        <div>
+          <h3>The Headline Doesn't Qualify the Right Buyer</h3>
+          <span class="ld-page">Registration Page</span>
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="sub-lbl"><span class="dot dot-r"></span><span style="color:var(--red)">The Problem</span></div>
+        <p>Men's health content is everywhere. TRT clinics, peptide protocols, biohacking influencers — your prospect has been pitched to dozens of times before he lands on your page. A headline that reads like a general invite ("Join Our Free Masterclass on Hormone Optimization") doesn't earn attention in that context — it blends in with the noise.</p>
+        <p>More critically, it attracts tire-kickers alongside real buyers. That dilutes show rate and close rate downstream. The funnel is leaking from the very first line of copy.</p>
+      </div>
+
+      <div class="sub">
+        <div class="sub-lbl"><span class="dot dot-g"></span><span style="color:var(--green)">The Fix — Copy + Paste</span></div>
+        <div class="cb">
+          <span class="cb-lbl">Headline</span>
+          <strong>If you're a man over 35 who's done everything "right" and still feels like your body is running at 60% — this masterclass is for you.</strong>
+          <br><br>
+          <span class="cb-lbl">Sub-headline</span>
+          In 45 minutes, you'll finally understand why your energy, drive, and body composition aren't where they should be — and what the top 1% of men's health providers actually do about it.
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="sub-lbl"><span class="dot dot-c"></span><span style="color:var(--cyan)">Why This Matters</span></div>
+        <p>Your buyer is operating at <strong style="color:var(--text)">market sophistication Level 5</strong>. He's been promised testosterone optimization, peak performance, and "feeling like 25 again" so many times that a direct benefit claim doesn't land. The only copy that cuts through at Level 5 is counter-narrative: acknowledge what he already knows, name the system that's failed him, and use an avatar qualifier that makes him feel seen rather than sold to.</p>
+        <p>The qualifier ("man over 35 who's done everything right") functions as an intent filter. Unqualified prospects self-select out. Qualified prospects lean in. The result is a smaller but higher-intent registration pool that shows up, watches, and converts at a meaningfully higher rate downstream.</p>
+      </div>
+    </div>
+
+    <!-- ── LEAK 2 ── -->
+    <div class="ld">
+      <div class="ld-head">
+        <div class="ld-num">2</div>
+        <div>
+          <h3>Copy Sells the Masterclass, Not the Man's Outcome</h3>
+          <span class="ld-page">Registration Page</span>
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="sub-lbl"><span class="dot dot-r"></span><span style="color:var(--red)">The Problem</span></div>
+        <p>The body copy describes what the prospect will do: attend a masterclass, learn about hormone optimization, understand the protocol. That's process language. Process language answers "what will I do?" when the prospect is actually asking "what will I finally have?" and "what will I feel?"</p>
+        <p>Men don't want to attend a masterclass. They want to wake up with energy. They want their drive back. They want to perform like they used to. The copy is talking about the vehicle when it should be talking about the destination.</p>
+      </div>
+
+      <div class="sub">
+        <div class="sub-lbl"><span class="dot dot-g"></span><span style="color:var(--green)">The Fix — Copy + Paste</span></div>
+        <div class="cb">
+          <span class="cb-lbl">Current (Process Language)</span>
+          "Join our masterclass to learn about hormone optimization and what it can do for your health."
+          <br><br>
+          <span class="cb-lbl">Rewrite (Desire Language)</span>
+          <strong>In this 45-minute masterclass, you'll finally understand why your energy, body composition, and focus have plateaued — and exactly what to do about it.</strong>
+          <br><br>
+          By the end, you'll know:<br>
+          → Whether your hormone levels are the actual reason you're not where you want to be<br>
+          → What the real protocol looks like — not the watered-down version you've found online<br>
+          → How men like you are getting their edge back without putting their long-term health at risk
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="sub-lbl"><span class="dot dot-c"></span><span style="color:var(--cyan)">Why This Matters</span></div>
+        <p>Desire language activates identity and emotional drive. Process language activates the analytical brain, which immediately starts cost-benefit calculating: "is this worth an hour of my time?" Desire language bypasses that gate because it speaks to what the person already wants and can't stop thinking about.</p>
+        <p>The test is simple: read any sentence of your current copy and ask "does this describe an action or a feeling?" If it's an action, rewrite it as a feeling. Done correctly across the full page, this change alone lifts opt-in rates by 3–6 percentage points in high-sophistication markets.</p>
+      </div>
+    </div>
+
+    <!-- ── LEAK 3 ── -->
+    <div class="ld">
+      <div class="ld-head">
+        <div class="ld-num">3</div>
+        <div>
+          <h3>There's No Video to Build Trust Before They Register</h3>
+          <span class="ld-page">Registration Page</span>
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="sub-lbl"><span class="dot dot-r"></span><span style="color:var(--red)">The Problem</span></div>
+        <p>The registration page is entirely text-based. No video, no face, no voice. In a category where the prospect is being asked to trust a medical provider — and potentially his hormones — a static page is asking for a significant level of trust with no relationship built. The human instinct to trust is activated by faces and voices, not bullet points.</p>
+      </div>
+
+      <div class="sub">
+        <div class="sub-lbl"><span class="dot dot-g"></span><span style="color:var(--green)">The Fix</span></div>
+        <div class="cb">
+          <span class="cb-lbl">Format</span>
+          <strong>90–120 second direct-to-camera video.</strong> A physician or medical director speaking directly to the prospect. Talking head, natural, confident. No over-produced script feel.
+          <br><br>
+          <span class="cb-lbl">Opening Script (Avatar Qualifier)</span>
+          "If you're a man over 35 — you're in the gym, you're sleeping, you're doing everything you're supposed to — and you still feel like you're running at 60%... this is for you. I'm going to show you exactly what we look at, and why most men never get the right answer from their regular doctor."
+          <br><br>
+          <span class="cb-lbl">Placement</span>
+          Above the fold. The video sits above the registration form. Autoplay (muted) optional — click to unmute. It plays before they see the form.
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="sub-lbl"><span class="dot dot-c"></span><span style="color:var(--cyan)">Why This Matters</span></div>
+        <p>In health and medical categories, professionalism signaling is not cosmetic — it's the primary conversion lever. A physician on camera represents credibility that no headline can replicate. More importantly, seeing a face makes the masterclass concrete. Right now, "register for a masterclass" is abstract. Seeing the person who will teach it — and hearing 90 seconds of their thinking — makes it real.</p>
+        <p>Industry data shows VSLs on registration pages lift opt-in rates between 15–35% in health and professional services categories. Even a low-production iPhone video from a credible medical professional outperforms a polished text page at this level of market sophistication.</p>
+      </div>
+    </div>
+
+    <!-- ── LEAK 4 ── -->
+    <div class="ld">
+      <div class="ld-head">
+        <div class="ld-num">4</div>
+        <div>
+          <h3>The CTA Is a Generic Command</h3>
+          <span class="ld-page">Registration Page</span>
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="sub-lbl"><span class="dot dot-r"></span><span style="color:var(--red)">The Problem</span></div>
+        <p>"Register Now" or "Sign Up Free" tells the prospect nothing about what they're getting. It's a friction-inducing command that requires a micro-decision ("should I do this?") when the goal is to make the decision for them by reflecting back the outcome they're about to receive. Generic CTAs are the functional minimum — not the conversion maximum.</p>
+      </div>
+
+      <div class="sub">
+        <div class="sub-lbl"><span class="dot dot-g"></span><span style="color:var(--green)">The Fix — Copy + Paste</span></div>
+        <div class="cb">
+          <span class="cb-lbl">Option A — Outcome-Driven</span>
+          <strong>Yes — Show Me Why I'm Feeling This Way →</strong>
+          <br><br>
+          <span class="cb-lbl">Option B — Identity-Driven</span>
+          <strong>Reserve My Spot — I'm Ready for Answers →</strong>
+          <br><br>
+          <span class="cb-lbl">Option C — Contrarian</span>
+          <strong>I Want to Know What My Doctor Isn't Telling Me →</strong>
+          <br><br>
+          <span class="cb-lbl">Below the Button — Micro-Copy</span>
+          Free · 45 minutes · Taught by Bolt physicians
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="sub-lbl"><span class="dot dot-c"></span><span style="color:var(--cyan)">Why This Matters</span></div>
+        <p>The CTA button is the last copy the prospect reads before making a decision. Its job is to collapse decision friction by completing the sentence the prospect is already saying internally. "Register Now" requires them to generate that sentence themselves. "Yes — Show Me Why I'm Feeling This Way" reads as a direct response to what they're already thinking.</p>
+        <p>In split tests across health funnels, first-person desire-language CTAs consistently outperform imperative-command CTAs by 15–30%. The investment is five words. The upside is compounded across every registrant the page touches.</p>
+      </div>
+    </div>
+
+    <!-- ── LEAK 5 ── -->
+    <div class="ld">
+      <div class="ld-head">
+        <div class="ld-num">5</div>
+        <div>
+          <h3>Nothing on the Page Makes the Prospect Feel Understood</h3>
+          <span class="ld-page">Registration Page</span>
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="sub-lbl"><span class="dot dot-r"></span><span style="color:var(--red)">The Problem</span></div>
+        <p>The current page moves from headline to form with minimal intermediate validation. There's no section that names the prospect's specific frustrations, confirms they're not alone, or provides social proof from someone who looked exactly like them before Bolt.</p>
+        <p>For a prospect who has been dealing with low energy, declining performance, and dismissive doctors for years — being <em>seen</em> before being sold to is the difference between registering and bouncing.</p>
+      </div>
+
+      <div class="sub">
+        <div class="sub-lbl"><span class="dot dot-g"></span><span style="color:var(--green)">The Fix</span></div>
+        <div class="cb">
+          <span class="cb-lbl">Pain Point Cards — Place between headline and registration form</span>
+          <strong>Card 1:</strong> "You're in the gym. You eat well. You sleep 7–8 hours. And you still feel like you're operating at half-power."
+          <br><br>
+          <strong>Card 2:</strong> "Your doctor ran your labs and said everything looks 'normal.' But normal for a 45-year-old isn't optimal — and you know something's off."
+          <br><br>
+          <strong>Card 3:</strong> "You've read the articles. You know about testosterone. But the info online is either too vague or too aggressive, and you're not sure who to trust."
+          <br><br>
+          <span class="cb-lbl">Social Proof Format — One verified patient quote, placed directly before the CTA</span>
+          <em>"I spent three years getting told my levels were fine. Bolt ran a full panel and found the real issue in the first consult." — [Patient Name], [Age], [City]</em>
+        </div>
+        <div class="callout mt14">
+          <p><strong>Important:</strong> Use real, verified patient quotes only. The format above is structural guidance — never modify or approximate existing patient testimonials.</p>
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="sub-lbl"><span class="dot dot-c"></span><span style="color:var(--cyan)">Why This Matters</span></div>
+        <p>Pain point cards serve a dual function: they validate the prospect's experience (making him feel understood, not sold to) and they do pattern-matching work — each card is a direct mirror of a real objection or frustration. When a prospect reads a card that precisely describes his situation, the internal response is "they get it." That's the moment trust is earned.</p>
+        <p>Social proof compounds this. A single specific, credible testimonial placed before the CTA is more persuasive than ten vague ones buried at the bottom of the page. The combination of pain validation + proximate social proof can lift registration rates by 3–7 percentage points, and — more importantly — it pre-qualifies the emotional state of the registrant before they even show up to watch.</p>
+      </div>
+    </div>
+
+    <!-- ── LEAK 6 (CRITICAL) ── -->
+    <div class="ld">
+      <div class="ld-head">
+        <div class="ld-num crit">6</div>
+        <div>
+          <h3>The Sales Pitch Is Visible Before Anyone Watches the Masterclass</h3>
+          <span class="ld-page">Post-Optin Page · Critical</span>
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="sub-lbl"><span class="dot dot-r"></span><span style="color:var(--red)">The Problem</span></div>
+        <p>When someone opts in and lands on the post-optin page, the masterclass video is at the top — but the entire sales page (pricing, CTA, offer details, testimonials) is fully visible below it on page load. No scroll required. A prospect can see in five seconds that this is a sales pitch before they've watched a single minute of content.</p>
+        <p>This destroys the psychological mechanism the masterclass funnel is built on. The funnel works because <em>watching builds belief</em>: the masterclass earns the right to make a sales offer by first delivering real value. When the offer is visible before the masterclass is watched, two things happen immediately: (1) The prospect's guard goes up — "this is just a pitch." (2) They skip the belief-building step entirely and evaluate the offer cold, without the context that makes it meaningful.</p>
+        <div class="callout callout-r mt14">
+          <p><strong>The show rate gap tells the story.</strong> Your current show rate is 27% vs. a 40–55% benchmark. That 13–28 point gap isn't a traffic quality problem. It's an architecture problem. You registered people who were interested — then immediately gave them a reason not to watch.</p>
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="sub-lbl"><span class="dot dot-g"></span><span style="color:var(--green)">The Fix</span></div>
+        <div class="cb">
+          <span class="cb-lbl">Option A — JS Time Gate (Preferred)</span>
+          <strong>Lock all content below the video player on page load.</strong> Everything below the fold (pricing, offer, testimonials, CTA) is hidden via CSS. After the prospect has been on the page for 20–25 minutes — indicating they've watched a meaningful portion of the masterclass — the below-fold content smoothly reveals.
+          <br><br>
+          <span class="cb-lbl">Above the fold (always visible)</span>
+          → Masterclass video embed<br>
+          → Headline: "Watch the masterclass first — then scroll down."<br>
+          → Sub-copy: "The offer below won't make sense until you've seen this. It's 45 minutes. Worth it."<br>
+          → Optional progress indicator: "Unlock the rest in [X:XX]"
+          <br><br>
+          <span class="cb-lbl">Below the fold (time-gated — revealed after 20–25 min)</span>
+          → Everything that currently exists: offer, pricing, testimonials, CTA<br>
+          → Reveal: smooth CSS fade-in, no jarring jump
+          <br><br>
+          <span class="cb-lbl">Option B — Separate URL via Automation (No-Code Alternative)</span>
+          Post-optin page = video only. A separate "offer page" URL is sent to the registrant 25 minutes after opt-in via ActiveCampaign automation. Subject line: "Your next step is ready." This requires no JS — just an automation sequence and a second page.
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="sub-lbl"><span class="dot dot-c"></span><span style="color:var(--cyan)">Why This Matters</span></div>
+        <p>The masterclass funnel's entire conversion architecture rests on a single principle: <strong style="color:var(--text)">belief must be built before an offer is made.</strong> The masterclass is the belief-building mechanism. The sales page is the offer. Showing the offer before the belief is built inverts the sequence and breaks the funnel at its foundation.</p>
+        <p>There's a secondary effect: when a prospect can see the full sales page immediately, they skip the masterclass to "evaluate" the offer. They read the price, scan the testimonials, and assess the features — without the context and trust that makes those things land. The result is a half-informed, low-belief prospect who says "not right now."</p>
+        <p>Fixing this single leak moves show rate from ~27% toward a target of ~40%. That's 55 more engaged watchers per month from the same ad spend. At a 5.5% close rate, that's 4 additional subscribers — $6,000 in additional monthly revenue, $72,000 per year. From one structural change. This is the highest-leverage fix in this audit.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PART 3: THE MATH -->
+<section class="sec">
+  <div class="wrap">
+    <p class="sec-label">Part 3 of 4</p>
+    <h2 class="sec-title">The Math</h2>
+    <p class="sec-sub">Two stages. Stage 1 is the time gate alone. Stage 2 is all six fixes compounded. Same $5k/month ad spend throughout.</p>
+
+    <!-- BASELINE -->
+    <div class="ms">
+      <div class="ms-head">
+        <span class="stage-pill sp-base">Current</span>
+        <span class="ms-title">Baseline — No Changes</span>
+        <span class="ms-roas roas-dim">1.5x ROAS</span>
+      </div>
+      <div class="stat-row">
+        <div class="sc"><div class="sv">2,000</div><div class="sl">Paid Clicks</div></div>
+        <div class="sc"><div class="sv sv-r">420</div><div class="sl">Registrants (21%)</div></div>
+        <div class="sc"><div class="sv sv-r">113</div><div class="sl">Watchers (27%)</div></div>
+        <div class="sc"><div class="sv sv-r">5</div><div class="sl">Subscribers (4.4%)</div></div>
+        <div class="sc"><div class="sv sv-r">$7.5k</div><div class="sl">Monthly Revenue</div></div>
+        <div class="sc"><div class="sv sv-r">$2.5k</div><div class="sl">Monthly Profit</div></div>
+      </div>
+    </div>
+
+    <!-- STAGE 1 -->
+    <div class="ms">
+      <div class="ms-head">
+        <span class="stage-pill sp-1">Stage 1</span>
+        <span class="ms-title">Fix Leak #6 Only — Time Gate Installed, Everything Else Unchanged</span>
+        <span class="ms-roas roas-teal">2.7x ROAS</span>
+      </div>
+      <div class="stat-row">
+        <div class="sc"><div class="sv">2,000</div><div class="sl">Paid Clicks</div></div>
+        <div class="sc"><div class="sv">420</div><div class="sl">Registrants (21%)</div></div>
+        <div class="sc"><div class="sv sv-c">168</div><div class="sl">Watchers (40%) ↑</div></div>
+        <div class="sc"><div class="sv sv-c">9</div><div class="sl">Subscribers (5.5%) ↑</div></div>
+        <div class="sc"><div class="sv sv-c">$13.5k</div><div class="sl">Monthly Revenue</div></div>
+        <div class="sc"><div class="sv sv-c">$8.5k</div><div class="sl">Monthly Profit</div></div>
+      </div>
+      <div class="callout">
+        <p><strong>+$6,000/month ($72,000/year)</strong> from fixing the time gate alone. No new ads. No new creative. No new traffic. Same registrants — just more of them watching, and more of those converting because they watched the whole thing.</p>
+      </div>
+    </div>
+
+    <!-- STAGE 2 -->
+    <div class="ms">
+      <div class="ms-head">
+        <span class="stage-pill sp-2">Stage 2</span>
+        <span class="ms-title">All 6 Fixes Applied — Compounded Effect</span>
+        <span class="ms-roas roas-green">4.5x ROAS</span>
+      </div>
+      <div class="stat-row">
+        <div class="sc"><div class="sv">2,000</div><div class="sl">Paid Clicks</div></div>
+        <div class="sc"><div class="sv sv-g">660</div><div class="sl">Registrants (33%) ↑</div></div>
+        <div class="sc"><div class="sv sv-g">264</div><div class="sl">Watchers (40%)</div></div>
+        <div class="sc"><div class="sv sv-g">15</div><div class="sl">Subscribers (5.7%) ↑</div></div>
+        <div class="sc"><div class="sv sv-g">$22.5k</div><div class="sl">Monthly Revenue</div></div>
+        <div class="sc"><div class="sv sv-g">$17.5k</div><div class="sl">Monthly Profit</div></div>
+      </div>
+      <div class="callout">
+        <p><strong>+$15,000/month ($180,000/year)</strong> vs. current baseline. The registration page fixes (leaks 1–5) compound on top of the time gate: more qualified registrants arrive, more of them show up, and more of those convert — because the whole funnel is now aligned around building belief before making an ask.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PART 4: SNAPSHOT -->
+<section class="sec">
+  <div class="wrap">
+    <p class="sec-label">Part 4 of 4</p>
+    <h2 class="sec-title">Current vs. Unlocked</h2>
+    <p class="sec-sub">The full funnel, before and after. Same ad budget throughout.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Current</th>
+            <th>Stage 1 — Gate Fix</th>
+            <th>Stage 2 — All Fixes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="tl">Monthly Ad Spend</td>
+            <td>$5,000</td>
+            <td>$5,000</td>
+            <td>$5,000</td>
+          </tr>
+          <tr>
+            <td class="tl">Registrations</td>
+            <td class="tr">420</td>
+            <td>420</td>
+            <td class="tg">660 &nbsp;<span style="color:var(--dim);font-weight:400">(+57%)</span></td>
+          </tr>
+          <tr>
+            <td class="tl">Masterclass Watchers</td>
+            <td class="tr">113</td>
+            <td class="tc">168 &nbsp;<span style="color:var(--dim);font-weight:400">(+49%)</span></td>
+            <td class="tg">264 &nbsp;<span style="color:var(--dim);font-weight:400">(+134%)</span></td>
+          </tr>
+          <tr>
+            <td class="tl">New Subscribers / Month</td>
+            <td class="tr">5</td>
+            <td class="tc">9 &nbsp;<span style="color:var(--dim);font-weight:400">(+80%)</span></td>
+            <td class="tg">15 &nbsp;<span style="color:var(--dim);font-weight:400">(+200%)</span></td>
+          </tr>
+          <tr>
+            <td class="tl">Monthly Revenue</td>
+            <td class="tr">$7,500</td>
+            <td class="tc">$13,500</td>
+            <td class="tg">$22,500</td>
+          </tr>
+          <tr>
+            <td class="tl">Monthly Profit</td>
+            <td class="tr">$2,500</td>
+            <td class="tc">$8,500</td>
+            <td class="tg">$17,500</td>
+          </tr>
+          <tr>
+            <td class="tl">ROAS</td>
+            <td class="tr">1.5x</td>
+            <td class="tc">2.7x</td>
+            <td class="tg">4.5x</td>
+          </tr>
+          <tr>
+            <td class="tl">Annual Profit</td>
+            <td class="tr">$30,000</td>
+            <td class="tc">$102,000</td>
+            <td class="tg">$210,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="snap-callout">
+      <div class="snap-num">+$180,000</div>
+      <div class="snap-lbl">estimated annual profit delta &nbsp;·&nbsp; same traffic &nbsp;·&nbsp; same ad spend &nbsp;·&nbsp; same offer</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT STEPS + CTA -->
+<section class="cta-sec">
+  <div class="wrap">
+    <h2>Want us to fix these?</h2>
+    <p class="csub">We can implement all six fixes — copy, architecture, and tech — and have Stage 1 live in under a week. Book a call to walk through the implementation plan.</p>
+    <a href="#" class="btn">Book a Strategy Call →</a>
+    <p class="cta-note">No pitch. We'll show you the full plan and you decide if it makes sense.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-sec">
+  <div class="wrap">
+    <p class="sec-label" style="margin-bottom:24px">Who Sent This</p>
+    <div class="about-grid">
+      <div class="avatar">[Y]</div>
+      <div>
+        <div class="about-name">[Your Name]</div>
+        <div class="about-bio">[Your 2–3 sentence bio. E.g.: "We build and optimize masterclass funnels for premium health brands. These six leaks appear in the vast majority of masterclass funnels we audit — fixing them is what we do."]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Prepared for Bolt.Health &nbsp;·&nbsp; Confidential &nbsp;·&nbsp; Do not distribute
+  </div>
+</footer>
+
+</body>
+</html>
